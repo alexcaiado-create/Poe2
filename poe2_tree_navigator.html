@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PoE2 — Navegador da Árvore 1.2</title>
+<title>PoE2 — Navegador da Árvore 1.2.1</title>
 <style>
 :root{color-scheme:dark;--bg:#101319;--panel:#191f29;--line:#303a49;--text:#edf2fa;--muted:#a8b4c5;--accent:#e4b44d}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px system-ui,Arial;overflow:hidden}
@@ -23,7 +23,7 @@ aside h2{font-size:16px;margin:0 0 12px}aside h3{font-size:14px;margin:18px 0 6p
 </head>
 <body>
 <header>
-<h1>PoE2 — Árvore 1.0</h1>
+<h1>PoE2 — Árvore 1.2.1</h1>
 <label>Classe <select id="classSelect"><option value="shadow">Shadow</option></select></label>
 <button id="home">Centralizar classe</button>
 <button id="clear">Limpar seleção</button>
@@ -58,7 +58,7 @@ function draw(){if(!data)return;const w=canvas.clientWidth,h=canvas.clientHeight
  // Draw the actual source graph edges without rearranging coordinates.
  const activeClass=classInfo(document.getElementById('classSelect').value),entryIds=new Set(activeClass?.entryIds||[]),startId=activeClass?.startNodeId;
  for(const e of Object.values(edges)){const aid=e.a??e[0],bid=e.b??e[1],a=nodes[aid],b=nodes[bid];if(!a||!b)continue;const isEntryLink=(aid===startId&&entryIds.has(bid))||(bid===startId&&entryIds.has(aid));ctx.strokeStyle=isEntryLink?'rgba(225,190,120,.95)':'rgba(105,130,163,.24)';ctx.lineWidth=isEntryLink?Math.max(2.2,2.8*view.s/.30):Math.max(1,1.3*view.s/.22);const [x1,y1]=worldToScreen(+a.x,+a.y),[x2,y2]=worldToScreen(+b.x,+b.y);if(Math.max(x1,x2)<-30||Math.min(x1,x2)>w+30||Math.max(y1,y2)<-30||Math.min(y1,y2)>h+30)continue;ctx.beginPath();ctx.moveTo(x1,y1);if(e.length>=5||e.cx!==undefined){const cx=+(e.cx??e[3]),cy=+(e.cy??e[4]);const [qx,qy]=worldToScreen(cx,cy);ctx.quadraticCurveTo(qx,qy,x2,y2)}else ctx.lineTo(x2,y2);ctx.stroke()}
- const c=classInfo(document.getElementById('classSelect').value),start=c&&nodes[c.startNodeId],entryIds=new Set(c?.entryIds||[]);
+ const c=classInfo(document.getElementById('classSelect').value),start=c&&nodes[c.startNodeId];
  for(const [id,n] of Object.entries(nodes)){const [x,y]=worldToScreen(+n.x,+n.y);if(x<-20||x>w+20||y<-20||y>h+20)continue;const zoom=Math.min(1.5,view.s/.30);const kind=n.k||'small';const isEntry=entryIds.has(id);const baseRadius=kind==='notable'?8.2:kind==='keystone'?10.2:kind==='asc_start'?7.2:isEntry?5.8:3.3;const r=Math.max(kind==='small'&&!isEntry?1.8:3.2,baseRadius*zoom);ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=selected.has(id)?'#f0bd4e':(id===c?.startNodeId?'#a77be8':'#8294ad');ctx.fill();if(isEntry){ctx.strokeStyle='rgba(225,190,120,.95)';ctx.lineWidth=1.7;ctx.stroke()}if(selected.has(id)){ctx.strokeStyle='#fff0bd';ctx.lineWidth=1.5;ctx.stroke()}}
  if(start){const [x,y]=worldToScreen(+start.x,+start.y);ctx.beginPath();ctx.arc(x,y,Math.max(7,10*view.s/.22),0,Math.PI*2);ctx.strokeStyle='#d6a5ff';ctx.lineWidth=2;ctx.stroke()}
  ctx.restore()}
